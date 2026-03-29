@@ -27,14 +27,10 @@ public class TransferPage {
         return new DashboardPage(); // Возвращаем DashboardPage
     }
 
-    public void verifyTransferError() {
-        transferSubmitButton.shouldBe(Condition.visible); // Кнопка доступна для повторной попытки
+    // проверки валидации пустой карты отправителя
+    public void makeTransferWithoutCard(int amount) {
+        transferAmountField.setValue(String.valueOf(amount));
+        transferSubmitButton.click();
     }
 
-    public void checkTransferPageVisibility() {
-        transferHeader.shouldBe(Condition.visible);
-        transferAmountField.shouldBe(Condition.visible);
-        fromCardField.shouldBe(Condition.visible);
-        transferSubmitButton.shouldBe(Condition.visible);
-    }
 }

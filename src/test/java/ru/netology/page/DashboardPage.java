@@ -45,42 +45,4 @@ public class DashboardPage {
         reloadButton.click();
         return this;
     }
-
-    public DashboardPage ensureCardBalance(DataHelper.CardInfo cardToManage, int desiredBalance) {
-        int currentBalance = this.getCardBalance(cardToManage);
-
-        // Если баланс уже такой, какой нужен — ничего не делаем
-        if (currentBalance == desiredBalance) {
-            return this;
-        }
-
-        DataHelper.CardInfo otherCard = getOtherCard(cardToManage);
-
-        if (currentBalance > desiredBalance) {
-            // На карте лишнее — нужно списать
-            int amountToTransferAway = currentBalance - desiredBalance;
-            this.selectCard(otherCard); // Выбираем получателя для списания
-            TransferPage transferPage = new TransferPage();
-
-            // Выполняем перевод и СРАЗУ обновляем страницу, чтобы получить свежие данные
-            return transferPage.makeTransfer(cardToManage, amountToTransferAway).reload();
-
-        } else {
-            // На карте не хватает — нужно пополнить с другой карты
-            int amountToAdd = desiredBalance - currentBalance;
-            this.selectCard(cardToManage); // Выбираем получателя для пополнения
-            TransferPage transferPage = new TransferPage();
-
-            // Выполняем пополнение и обновляем страницу
-            return transferPage.makeTransfer(otherCard, amountToAdd).reload();
-        }
-    }
-    private DataHelper.CardInfo getOtherCard(DataHelper.CardInfo currentCard) {
-        if (currentCard.equals(DataHelper.getFirstCardInfo())) {
-            return DataHelper.getSecondCardInfo();
-        } else {
-            return DataHelper.getFirstCardInfo();
-        }
-    }
-
-}
+     }
